@@ -1,0 +1,29 @@
+/* ========================================
+   SNIPPET: layout-mermaid-enlarge
+   Description: Enlarge Mermaid diagrams so node/edge labels are legible.
+   Mermaid sets an inline max-width cap on the SVG, which makes wide
+   diagrams (bushy flowcharts) shrink to fit the pane -> tiny text.
+   A min-width floor wins over that cap in the CSS sizing algorithm
+   (no !important needed) and forces a larger render; the container
+   scrolls horizontally when the diagram exceeds the pane width.
+   Applies in reading view and live preview.
+   ======================================== */
+
+:is(.markdown-preview-view, .markdown-source-view) .mermaid {
+  overflow-x: auto;
+  justify-content: safe center; /* don't clip the left edge while scrolling a centred diagram */
+}
+
+:is(.markdown-preview-view, .markdown-source-view) .mermaid svg {
+  min-width: 1400px; /* legibility floor — raise for bigger, lower for smaller */
+  height: auto;      /* preserve aspect ratio as width grows */
+}
+
+/* On export/print, drop the floor so diagrams fit the page (the PDF is zoomable
+   anyway). Selector matches the screen rule's specificity so it wins under @media
+   print without !important. */
+@media print {
+  :is(.markdown-preview-view, .markdown-source-view) .mermaid svg {
+    min-width: 0;
+  }
+}

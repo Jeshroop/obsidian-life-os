@@ -1,0 +1,21 @@
+{
+  "version": 4,
+  "homepages": {
+    "Main Homepage": {
+      "openMode": "replaceAll",
+      "openOnStartup": true,
+      "hasRibbonIcon": true,
+      "autoCreate": true,
+      "autoScroll": false,
+      "pin": false,
+      "view": "default",
+      "refreshDataview": false,
+      "manualOpenMode": "default",
+      "alwaysApply": false,
+      "value": "Homepage",
+      "kind": "File",
+      "commands": []
+    }
+  },
+  "separateMobile": false
+}

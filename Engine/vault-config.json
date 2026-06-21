@@ -1,0 +1,20 @@
+{
+  "name": "You",
+  "reviewDay": "Sunday",
+  "goalAreas": [
+    "Career & Professional",
+    "Learning",
+    "Health & Wellness"
+  ],
+  "workStyle": "Direct and concise",
+  "setupDate": "2026-01-01",
+  "version": "3.1",
+  "folderMapping": {
+    "dailyNotes": ".",
+    "inbox": "Fleeting",
+    "projects": "Ops",
+    "archives": "Relics",
+    "templates": "Engine/Templates",
+    "goals": null
+  }
+}

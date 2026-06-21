@@ -1,0 +1,71 @@
+/* ========================================
+   SNIPPET: user-daily-schedule
+   Description: Daily-note Schedule polish — a dawn→dusk accent echoing the
+   medication/energy arc, time-block rail + hover, completed-fade, and
+   uppercase medication-window dividers. Scoped to .dashboard (daily notes).
+   Pairs with the vault-polish [!target] callout. Theme: Iridium.
+   ======================================== */
+
+/* --- Dawn → dusk accent bar on the Schedule card (echoes Day Planner timeline) --- */
+.dashboard .callout[data-callout="target"] {
+  position: relative;
+}
+.dashboard .callout[data-callout="target"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-cyan),
+    var(--color-blue),
+    var(--color-purple)
+  );
+  opacity: 0.9;
+}
+
+/* --- Time-block tasks: accent rail, breathing room, aligned times --- */
+.dashboard .callout[data-callout="target"] .task-list-item {
+  border-left: 2px solid var(--background-modifier-border);
+  margin-block: 0.15em;
+  padding-left: 0.55em;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+.dashboard .callout[data-callout="target"] .task-list-item:hover {
+  border-left-color: var(--text-accent);
+  background-color: var(--background-modifier-hover);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+
+/* Completed blocks recede, don't vanish */
+.dashboard .callout[data-callout="target"] .task-list-item.is-checked {
+  opacity: 0.5;
+}
+
+/* --- Medication-window dividers (standalone italic lines) --- */
+.dashboard
+  .callout[data-callout="target"]
+  .callout-content
+  > p
+  > em:only-child {
+  display: block;
+  margin-top: 0.5em;
+  color: var(--text-faint);
+  font-style: normal;
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* --- Keystone marker --- */
+.dashboard
+  .callout[data-callout="target"]
+  .callout-content
+  > p
+  > strong:first-child {
+  color: var(--text-accent);
+}

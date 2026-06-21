@@ -1,0 +1,56 @@
+filters:
+  and:
+    - file.inFolder("Library")
+    - 'type == "source"'
+properties:
+  status:
+    displayName: Status
+  source_type:
+    displayName: Type
+  subject:
+    displayName: Subject
+  author:
+    displayName: Author
+views:
+  - type: table
+    name: Reading list
+    filters:
+      or:
+        - 'status == "inbox"'
+        - 'status == "reading"'
+    groupBy:
+      property: subject
+      direction: ASC
+    order:
+      - file.name
+      - subject
+      - source_type
+      - status
+      - author
+  - type: table
+    name: Reference shelf
+    filters:
+      and:
+        - 'status == "reference"'
+    order:
+      - file.name
+      - subject
+      - source_type
+      - rating
+  - type: cards
+    name: By subject
+    groupBy:
+      property: subject
+      direction: ASC
+    order:
+      - file.name
+      - source_type
+      - status
+  - type: table
+    name: All sources
+    order:
+      - file.name
+      - subject
+      - source_type
+      - status
+      - added

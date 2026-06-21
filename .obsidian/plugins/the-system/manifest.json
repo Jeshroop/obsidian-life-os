@@ -1,0 +1,9 @@
+{
+	"id": "the-system",
+	"name": "The System",
+	"version": "0.1.0",
+	"minAppVersion": "1.4.0",
+	"description": "Life OS gamification — TaskNotes completions become stats, XP, and levels, rendered in a native System window. Writes Datacore-compatible datablocks.",
+	"author": "Life OS Baseplate",
+	"isDesktopOnly": false
+}

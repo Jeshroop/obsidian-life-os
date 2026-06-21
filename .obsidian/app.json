@@ -1,0 +1,13 @@
+{
+  "showUnsupportedFiles": true,
+  "trashOption": "local",
+  "alwaysUpdateLinks": true,
+  "defaultViewMode": "preview",
+  "userIgnoreFilters": [
+    "^\\.claude/",
+    "/\\.space/",
+    "^Hermes/Audit/",
+    "^Relics/Css/obsidian-modular-css-layout-main/"
+  ],
+  "promptDelete": false
+}

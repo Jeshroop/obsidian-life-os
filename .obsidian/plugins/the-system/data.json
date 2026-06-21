@@ -1,0 +1,10 @@
+{
+  "operationsFile": "Engine/_Data/Datacore-Operations.md",
+  "statsFile": "Engine/_Data/Datacore-Stats.md",
+  "tasksFolder": "TaskNotes/Tasks",
+  "scenariosFile": "Engine/_Data/Datacore-Scenarios.md",
+  "skillsFile": "Engine/_Data/Datacore-Skills.md",
+  "scenarioPenalties": true,
+  "recomputeOnOpen": true,
+  "lastRollup": "2026-06-21"
+}

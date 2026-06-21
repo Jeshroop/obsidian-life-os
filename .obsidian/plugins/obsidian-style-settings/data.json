@@ -1,0 +1,12 @@
+{
+  "iridium@@i-dk-s": 20,
+  "iridium@@i-dk-l": 15,
+  "iridium@@i-dk-l-multiplier": 1.25,
+  "iridium@@i-dk-border-l": 10,
+  "iridium@@i-dk-text-l-multiplier": 1.2,
+  "iridium@@i-dk-default-text-accent": true,
+  "iridium@@i-dk-layout-s": true,
+  "iridium@@i-dk-custom-layout-s": 40,
+  "iridium@@i-dk-layout-l": 10,
+  "iridium@@i-dk-layout-border-l": 5
+}

@@ -1,0 +1,32 @@
+{
+  "cssTheme": "Iridium",
+  "textFontFamily": "",
+  "interfaceFontFamily": "Arial",
+  "monospaceFontFamily": "",
+  "baseFontSize": 17,
+  "baseFontSizeAction": true,
+  "nativeMenus": false,
+  "enabledCssSnippets": [
+    "supercharged-links-gen",
+    "vault-polish",
+    "layout-mcl-columns",
+    "layout-mcl-wide",
+    "layout-mcl-gallery",
+    "task-checkbox-states",
+    "text-realistic-highlight",
+    "text-omega-hr",
+    "text-footnotes",
+    "editor-fixes",
+    "editor-typography-fixes",
+    "editor-frontmatter-tweaks",
+    "plugin-day-planner",
+    "plugin-excalidraw-compact",
+    "plugin-omnisearch",
+    "plugin-makemd-context",
+    "text-notion-color-blocks",
+    "layout-mermaid-enlarge",
+    "user-daily-schedule"
+  ],
+  "theme": "obsidian",
+  "showRibbon": true
+}

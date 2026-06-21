@@ -1,0 +1,121 @@
+filters:
+  and:
+    - file.hasTag("task")
+    - status != "done"
+formulas:
+  isOverdue: if(due, date(due) < today() && status != "done", false)
+  todayCode: if(today().format("ccc")=="Mon","MO",if(today().format("ccc")=="Tue","TU",if(today().format("ccc")=="Wed","WE",if(today().format("ccc")=="Thu","TH",if(today().format("ccc")=="Fri","FR",if(today().format("ccc")=="Sat","SA","SU"))))))
+  routineToday: recurrence && !recurrence.isEmpty() && (if(recurrence.contains("BYDAY"), recurrence.contains("=" + formula.todayCode) || recurrence.contains("," + formula.todayCode), true))
+  boardGroup: if(formula.routineToday, "Routine", status)
+properties:
+  status:
+    displayName: Status
+  priority:
+    displayName: Priority
+views:
+  - type: canvas-bases
+    name: Board
+    groupBy:
+      property: formula.boardGroup
+      direction: DESC
+    order:
+      - file.name
+      - status
+      - priority
+      - due
+      - scheduled
+    canvasBasesLayout: columns
+    canvasBasesTaskNotesMode: on
+    canvasBasesTaskNotesShowBadges: true
+    canvasBasesTaskNotesShowActions: true
+    canvasBasesTaskNotesRelationships: dependencies
+    canvasBasesEdgeMode: none
+    canvasBasesShowBodyEditor: false
+    canvasBasesPreservePositions: false
+    canvasBasesRemoveMissingNodes: true
+    canvasBasesNodeWidth: 320
+    canvasBasesNodeHeight: 170
+    canvasBasesZones:
+      - origin: bases
+        action: set-property
+        property: note.status
+        value: open
+        updateMode: replace
+        valueType: string
+      - origin: bases
+        action: set-property
+        property: note.status
+        value: done
+        updateMode: replace
+        valueType: string
+      - origin: bases
+        action: set-property
+        property: note.status
+        value: not-started
+        updateMode: replace
+        valueType: auto
+        color: "#e93147"
+    canvasBasesNodePositions:
+      canvas-bases-group-e8hp01:
+        x: 1
+        y: 0
+        width: 356
+        height: 1160
+      canvas-bases-file-zh22s6:
+        x: 18
+        y: 39
+        width: 320
+        height: 170
+      canvas-bases-file-vjj2r1:
+        x: 18
+        y: 225
+        width: 320
+        height: 170
+      canvas-bases-file-6so6vr:
+        x: 18
+        y: 411
+        width: 320
+        height: 170
+      canvas-bases-file-nde0gi:
+        x: 18
+        y: 597
+        width: 320
+        height: 170
+      canvas-bases-file-k6402y:
+        x: 18
+        y: 783
+        width: 320
+        height: 170
+      canvas-bases-file-odsk4u:
+        x: 18
+        y: 969
+        width: 320
+        height: 170
+      canvas-bases-group-s1efcg:
+        x: 828
+        y: 3
+        width: 356
+        height: 248
+      canvas-bases-file-1u41lc0:
+        x: 846
+        y: 63
+        width: 320
+        height: 170
+      canvas-bases-group-jllxpr:
+        x: 404
+        y: 0
+        width: 356
+        height: 248
+      canvas-bases-file-cc0lo7:
+        x: 422
+        y: 60
+        width: 320
+        height: 170
+  - type: table
+    name: List
+    order:
+      - file.name
+      - status
+      - priority
+      - due
+      - scheduled
